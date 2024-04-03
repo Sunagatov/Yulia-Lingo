@@ -16,6 +16,15 @@ type KeyboardVerbValue struct {
 	Latter  string
 }
 
+func KeyboardVerbValueFromJSON(jsonStr string) (KeyboardVerbValue, error) {
+	var kv KeyboardVerbValue
+	err := json.Unmarshal([]byte(jsonStr), &kv)
+	if err != nil {
+		return KeyboardVerbValue{}, err
+	}
+	return kv, nil
+}
+
 func HandleIrregularVerbListCallback(callbackQuery *tgbotapi.CallbackQuery, bot *tgbotapi.BotAPI) error {
 	callbackData := callbackQuery.Data
 	callbackChatId := callbackQuery.Message.Chat.ID
@@ -112,13 +121,4 @@ func CreateInlineKeyboard(currentPage int, letter string) ([]tgbotapi.InlineKeyb
 	}
 
 	return keyboard, nil
-}
-
-func KeyboardVerbValueFromJSON(jsonStr string) (KeyboardVerbValue, error) {
-	var kv KeyboardVerbValue
-	err := json.Unmarshal([]byte(jsonStr), &kv)
-	if err != nil {
-		return KeyboardVerbValue{}, err
-	}
-	return kv, nil
 }
