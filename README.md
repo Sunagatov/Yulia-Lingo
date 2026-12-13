@@ -3,6 +3,7 @@
   <h1>🇬🇧 Yulia Lingo</h1>
   <p><strong>A Telegram English learning bot — study irregular verbs, build your word list, and translate on the go.</strong></p>
   <p>
+    <a href="https://t.me/yulia_lingo_bot">Open Yulia Lingo on Telegram</a> ·
     <a href="https://t.me/zufarexplained">💬 Community</a> ·
     <a href="https://github.com/Sunagatov/Yulia-Lingo/issues?q=is%3Aopen+label%3A%22good+first+issue%22">🟢 Good First Issues</a> ·
     <a href="https://github.com/Sunagatov/Yulia-Lingo/issues">🐛 Issues</a>
@@ -23,13 +24,14 @@
 
 ## 🚀 Quick Start
 
-**📋 Prerequisites:** Go 1.21+, PostgreSQL 17+, Docker Desktop, Telegram Bot Token (from [@BotFather](https://t.me/BotFather))
+**📋 Prerequisites:** Go 1.24+, PostgreSQL 17+, Docker Desktop, Telegram Bot Token (from [@BotFather](https://t.me/BotFather))
 
 ```bash
 # 1. 📥 Clone
 git clone https://github.com/Sunagatov/Yulia-Lingo.git && cd Yulia-Lingo
 
 # 2. 🔧 Fill in your credentials
+cp .env.example .env
 # edit TELEGRAM_BOT_TOKEN and POSTGRESQL_PASSWORD in .env
 ```
 
@@ -53,14 +55,10 @@ go run cmd/app/main.go
 ### Option B — Everything in Docker
 
 ```bash
-docker compose up -d --build
+docker compose --profile bot up -d --build
 ```
 
-**Production:**
-```bash
-# Fill in .env.prod, then:
-docker compose -f docker-compose.prod.yml up -d --build
-```
+The Compose file is for local development. Keep production configuration outside this repository.
 
 ---
 
@@ -95,7 +93,7 @@ Yulia Lingo is a Telegram bot that helps you learn English interactively. Practi
 |---|---|---|
 | 📖 **Irregular Verbs** | Browsable reference list of 295 verbs organized by letter | [docs/features/irregular-verbs.md](docs/features/irregular-verbs.md) |
 | 📝 **My Word List** | Save, browse, filter, and rate your personal vocabulary | [docs/features/my-word-list.md](docs/features/my-word-list.md) |
-| 🏷️ **Browse Mode** | Explore words by Category, Letter, POS, Confidence, or Date with smart filters | [docs/features/browse-mode-design.md](docs/features/browse-mode-design.md) |
+| 🏷️ **Browse Mode** | Explore words by Category, Letter, POS, Confidence, or Date with smart filters | [My Word List](docs/features/my-word-list.md) |
 | 🤖 **AI Categorization** | Auto-categorize words with OpenAI (Azure AI compatible) | - |
 | 🔍 **Translate** | Instant word translation with multiple meanings and auto-save | [docs/features/translate.md](docs/features/translate.md) |
 | 🌐 **Language** | Switch between English and Russian interface | [docs/features/language.md](docs/features/language.md) |
@@ -153,7 +151,7 @@ internal/
 | `OPENAI_MAX_CALLS_PER_USER_HOUR` | ❌ | Hourly AI limit per user (default: 10) |
 | `OPENAI_MAX_CALLS_GLOBAL_DAY` | ❌ | Global daily AI limit (default: 500) |
 
-See `.env` for local defaults and `.env.prod` for the production template.
+Copy [`.env.example`](.env.example) to `.env` for local use. Keep this file private.
 
 ---
 
@@ -164,21 +162,9 @@ See `.env` for local defaults and `.env.prod` for the production template.
 | 🎯 Situation | 🚀 Action |
 |---|---|
 | 🐛 Found a bug | [Open an issue](https://github.com/Sunagatov/Yulia-Lingo/issues/new) with the `bug` label |
-| 💡 Want a feature | Start a [Discussion](https://github.com/Sunagatov/Yulia-Lingo/discussions) first |
+| 💡 Want a feature | [Open a feature request](https://github.com/Sunagatov/Yulia-Lingo/issues/new) |
 | 👨‍💻 Ready to code | Pick a [`good first issue`](https://github.com/Sunagatov/Yulia-Lingo/issues?q=is%3Aopen+label%3A%22good+first+issue%22), comment "I'm on it" |
 | 🔧 Big change | Comment on the issue before writing code — tickets may have hidden constraints |
-
----
-
-## ☕ Support the project
-
-If this project helps you learn or inspires your own work, you can support its development.
-
-<p>
-  <a href="https://buymeacoffee.com/lucky_1uck">
-    <img src="https://img.shields.io/badge/Support_the_project-FFDD00?style=for-the-badge&amp;logo=buymeacoffee&amp;logoColor=black" alt="Support the project" width="260" height="40">
-  </a>
-</p>
 
 ---
 
