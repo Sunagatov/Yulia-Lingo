@@ -24,7 +24,7 @@
 
 ## 🚀 Quick Start
 
-**📋 Prerequisites:** Go 1.24+, PostgreSQL 17+, Docker Desktop, Telegram Bot Token (from [@BotFather](https://t.me/BotFather))
+**📋 Prerequisites:** Go 1.24+ (1.27 in CI), Docker with Compose for PostgreSQL 17, and a Telegram bot token (from [@BotFather](https://t.me/BotFather))
 
 ```bash
 # 1. 📥 Clone
@@ -47,7 +47,7 @@ docker compose up -d postgres
 Then run the app from the terminal:
 
 ```bash
-go run cmd/app/main.go
+go run ./cmd/app
 ```
 
 ---
@@ -177,7 +177,7 @@ Copy [`.env.example`](.env.example) to `.env` for local use. Keep this file priv
 ## 📞 Contact
 
 - 💬 **Telegram community:** [Zufar Explained IT](https://t.me/zufarexplained)
-- 👤 **Personal Telegram:** [@lucky_1uck](https://web.telegram.org/k/#@lucky_1uck)
+- 👤 **Personal Telegram:** [@lucky_1uck](https://t.me/lucky_1uck)
 - 📧 **Email:** [zufar.sunagatov@gmail.com](mailto:zufar.sunagatov@gmail.com)
 - 🐛 **Issues:** [GitHub Issues](https://github.com/Sunagatov/Yulia-Lingo/issues)
 
