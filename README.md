@@ -5,7 +5,7 @@
   <p>
     <a href="https://t.me/yulia_lingo_bot">Open Yulia Lingo on Telegram</a> ·
     <a href="https://t.me/zufarexplained">💬 Community</a> ·
-    <a href="https://github.com/Sunagatov/Yulia-Lingo/issues?q=is%3Aopen+label%3A%22good+first+issue%22">🟢 Good First Issues</a> ·
+    <a href="CONTRIBUTING.md">🤝 Contributing</a> ·
     <a href="https://github.com/Sunagatov/Yulia-Lingo/issues">🐛 Issues</a>
   </p>
 
@@ -79,10 +79,10 @@ Yulia Lingo is a Telegram bot that helps you learn English interactively. Practi
 
 | 📂 Category | 🔧 Technology |
 |---|---|
-| 💻 Language | Go 1.21 |
+| 💻 Language | Go 1.24 minimum · 1.27 in CI and Docker |
 | 🗄️ Database | PostgreSQL 17 |
 | 🤖 Telegram | go-telegram-bot-api v5 |
-| 📝 Logging | Logrus (structured JSON) |
+| 📝 Logging | `log/slog` |
 | 🚢 Deployment | Docker (multi-stage build) |
 
 ---
@@ -163,7 +163,7 @@ Copy [`.env.example`](.env.example) to `.env` for local use. Keep this file priv
 |---|---|
 | 🐛 Found a bug | [Open an issue](https://github.com/Sunagatov/Yulia-Lingo/issues/new) with the `bug` label |
 | 💡 Want a feature | [Open a feature request](https://github.com/Sunagatov/Yulia-Lingo/issues/new) |
-| 👨‍💻 Ready to code | Pick a [`good first issue`](https://github.com/Sunagatov/Yulia-Lingo/issues?q=is%3Aopen+label%3A%22good+first+issue%22), comment "I'm on it" |
+| 👨‍💻 Ready to code | Browse [open issues](https://github.com/Sunagatov/Yulia-Lingo/issues) and agree on the scope with a maintainer |
 | 🔧 Big change | Comment on the issue before writing code — tickets may have hidden constraints |
 
 ---
