@@ -41,6 +41,7 @@ COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
 COPY --from=builder /usr/share/zoneinfo /usr/share/zoneinfo
 COPY --from=builder /app/yulia-lingo /yulia-lingo
 COPY --from=builder /app/resource /resource
+COPY LICENSE /LICENSE
 
 USER 65534:65534
 
