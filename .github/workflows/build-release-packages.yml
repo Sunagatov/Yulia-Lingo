@@ -1,0 +1,64 @@
+name: Build release packages
+'on':
+  push:
+    branches:
+    - build/packages-2026.12.15
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  packages: write
+jobs:
+  publish:
+    if: github.repository == 'Sunagatov/Yulia-Lingo' && github.actor == github.repository_owner && github.ref == 'refs/heads/build/packages-2026.12.15'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+    - name: Check out tracked source
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        persist-credentials: false
+    - name: Build and check packages
+      run: |
+        set -euo pipefail
+        mkdir -p release-files
+        docker run --rm -v "$PWD:/src:ro" -w /src golang:1.27-alpine go test ./...
+        image=ghcr.io/sunagatov/yulia-lingo:2026.12.15
+        docker build --platform linux/amd64 --build-arg VERSION=2026.12.15 \
+          --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
+          --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+          --label "org.opencontainers.image.version=2026.12.15" \
+          --label "org.opencontainers.image.description=English vocabulary and irregular verb practice with Telegram" \
+          -t "$image" .
+        id=$(docker create "$image")
+        mkdir -p bundle
+        docker cp "$id:/yulia-lingo" bundle/
+        docker cp "$id:/resource" bundle/
+        docker rm "$id"
+        cp LICENSE bundle/
+        test -x bundle/yulia-lingo
+        test -s bundle/resource/nepravilnye-glagoly-295.xlsx
+        tar -czf release-files/yulia-lingo-2026.12.15-linux-amd64.tar.gz -C bundle .
+    - name: Publish and verify by digest
+      run: |
+        set -euo pipefail
+        echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+        trap 'docker logout ghcr.io' EXIT
+        for image in ghcr.io/sunagatov/yulia-lingo:2026.12.15; do
+          docker push "$image" | tee "$RUNNER_TEMP/push"
+          digest=$(sed -nE 's/.*digest: (sha256:[a-f0-9]{64}).*/\1/p' "$RUNNER_TEMP/push" | tail -1)
+          test -n "$digest"
+          docker pull "$image@$digest"
+          test "$(docker inspect --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}' "$image@$digest")" = "$REVISION"
+          echo "$image@$digest" >> release-files/containers.txt
+          echo "Verified $image@$digest" >> "$GITHUB_STEP_SUMMARY"
+        done
+      env:
+        GH_TOKEN: ${{ github.token }}
+        REVISION: ${{ github.sha }}
+    - name: Retain verified build outputs
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        path: release-files/
+        name: release-files
+        retention-days: 3
+        if-no-files-found: error
