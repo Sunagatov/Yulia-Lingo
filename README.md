@@ -3,8 +3,9 @@
   <h1>🇬🇧 Yulia Lingo</h1>
   <p><strong>A Telegram English learning bot — study irregular verbs, build your word list, and translate on the go.</strong></p>
   <p>
-    <a href="https://t.me/yulia_lingo_bot">Open Yulia Lingo on Telegram</a> ·
-    <a href="https://t.me/zufarexplained">💬 Community</a> ·
+    <a href="https://t.me/yulia_lingo_bot">💬 Open Yulia Lingo</a> ·
+    <a href="#-commands">🤖 Commands</a> ·
+    <a href="https://t.me/zufarexplainedit">💬 Tech chat</a> ·
     <a href="CONTRIBUTING.md">🤝 Contributing</a> ·
     <a href="https://github.com/Sunagatov/Yulia-Lingo/issues">🐛 Issues</a>
   </p>
@@ -19,6 +20,20 @@
     </a>
   </p>
 </div>
+
+---
+
+## 💬 Try a short lesson
+
+Open [Yulia Lingo on Telegram](https://t.me/yulia_lingo_bot) and send `/start`. Choose the activity that matches what you want to practise.
+
+| Goal | Command | Try this |
+| --- | --- | --- |
+| Recall verb forms | `/irregular_verbs` | Answer one prompt before looking up the forms |
+| Look up a word | `/translate` | Enter a word from the exercise |
+| Review saved vocabulary | `/my_word_list` | Revisit a word you found difficult |
+
+Use `/cancel` to leave the current activity. The [quick start](#-quick-start) is for developers running a separate bot.
 
 ---
 
