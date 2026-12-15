@@ -15,6 +15,10 @@
   [![GitHub Stars](https://img.shields.io/github/stars/Sunagatov/Yulia-Lingo)](https://github.com/Sunagatov/Yulia-Lingo/stargazers)
   [![GitHub Issues](https://img.shields.io/github/issues/Sunagatov/Yulia-Lingo)](https://github.com/Sunagatov/Yulia-Lingo/issues)
   <p>
+    <a href="https://github.com/Sunagatov/Yulia-Lingo/releases/latest"><img src="https://img.shields.io/github/v/release/Sunagatov/Yulia-Lingo?style=flat-square&amp;logo=github&amp;label=Release" alt="Latest release"></a>
+    <a href="https://github.com/users/Sunagatov/packages/container/package/yulia-lingo"><img src="https://img.shields.io/badge/GHCR-Linux%20AMD64-2563A5?style=flat-square&amp;logo=docker&amp;logoColor=white" alt="Linux AMD64 container packages"></a>
+  </p>
+  <p>
     <a href="https://buymeacoffee.com/lucky_1uck">
       <img src="https://img.shields.io/badge/Support_the_project-FFDD00?style=for-the-badge&amp;logo=buymeacoffee&amp;logoColor=black" alt="Support the project" width="260" height="40">
     </a>
@@ -22,6 +26,20 @@
 </div>
 
 ---
+
+<a name="release-files"></a>
+
+## 📦 Release downloads
+
+[Release notes and files](https://github.com/Sunagatov/Yulia-Lingo/releases/latest) · [Image digests](https://github.com/Sunagatov/Yulia-Lingo/releases/download/v2026.12.15/images.lock.json) · [SHA256SUMS](https://github.com/Sunagatov/Yulia-Lingo/releases/download/v2026.12.15/SHA256SUMS)
+
+[Linux AMD64 image](https://github.com/users/Sunagatov/packages/container/package/yulia-lingo) · [Go binary and resources](https://github.com/Sunagatov/Yulia-Lingo/releases/download/v2026.12.15/yulia-lingo-2026.12.15-linux-amd64.tar.gz)
+
+```sh
+docker pull ghcr.io/sunagatov/yulia-lingo:2026.12.15
+```
+
+The archive bundles the executable and its resources. Run it from the extraction directory. Configure PostgreSQL and a separate Telegram bot using the [quick start](#-quick-start).
 
 ## 💬 Try a short lesson
 
