@@ -74,3 +74,14 @@ docker-compose.prod.yml
 /cmd/check_dups/
 /cmd/verify_words/
 /scripts/*.py
+
+# Keep local credentials, exports and private runtime data out of Git.
+.env.local
+.env.prod
+.env.production
+*.ics
+*.logs
+*.jks
+*.p12
+*.pfx
+*.dump
